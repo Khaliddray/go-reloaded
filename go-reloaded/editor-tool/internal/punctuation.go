@@ -5,10 +5,13 @@ import (
 	"strings"
 )
 
+var (
+	punctuationWithFollowingText = regexp.MustCompile(`\s+([,.?!:;])([a-zA-Z0-9])`)
+	spaceBeforePunctuation       = regexp.MustCompile(`\s+([,.?!;:])`)
+)
+
 func FixPunctuation(str string) string {
-	fix := regexp.MustCompile(`\s+([,.?!:;])([a-zA-Z0-9])`)
-	str = fix.ReplaceAllString(str, "$1 $2")
-	fix2 := regexp.MustCompile(`\s+([,.?!;:])`)
-	str = fix2.ReplaceAllString(str, "$1")
+	str = punctuationWithFollowingText.ReplaceAllString(str, "$1 $2")
+	str = spaceBeforePunctuation.ReplaceAllString(str, "$1")
 	return strings.Join(strings.Fields(str), " ")
 }
